@@ -10,6 +10,28 @@ import Register from "../pages/auth/Register";
 import ForgotPassword from "../pages/auth/ForgotPassword";
 import ResetPassword from "../pages/auth/ResetPassword";
 
+
+import CandidateDashboard from "../pages/candidate/CandidateDashboard";
+import BrowseJobs from "../pages/candidate/BrowseJobs";
+import JobDetails from "../pages/candidate/JobDetails";
+import AppliedJobs from "../pages/candidate/AppliedJobs";
+import ResumeUpload from "../pages/candidate/ResumeUpload";
+import Profile from "../pages/candidate/Profile";
+import Notifications from "../pages/candidate/Notifications";
+import Interviews from "../pages/candidate/Interviews";
+
+import RecruiterDashboard from "../pages/recruiter/RecruiterDashboard";
+import CreateJob from "../pages/recruiter/CreateJob";
+import ManageJobs from "../pages/recruiter/ManageJobs";
+
+import Applicants from "../pages/recruiter/Applicants";
+
+import ScheduleInterview from "../pages/recruiter/ScheduleInterview";
+
+import RecruiterProfile from "../pages/recruiter/RecruiterProfile";
+
+import EditJob from "../pages/recruiter/EditJob";
+
 function AppRoutes() {
   return (
     <BrowserRouter>
@@ -28,10 +50,70 @@ function AppRoutes() {
 
         {/* 404 */}
         <Route path="*" element={<NotFound />} />
+        <Route
+            path="/candidate/dashboard"
+            element={<CandidateDashboard />}
+        />
+
+        <Route
+            path="/candidate/jobs"
+            element={<BrowseJobs />}
+        />
+
+        <Route path="/candidate/job-details" element={<JobDetails />} />
+
+        <Route path="/candidate/applications" element={<AppliedJobs />} />
+
+        <Route path="/candidate/resume" element={<ResumeUpload />} />
+
+        <Route path="/candidate/profile" element={<Profile />} />
+
+        <Route path="/candidate/notifications" element={<Notifications />} />
+
+        <Route path="/candidate/interviews" element={<Interviews />} />
+
+        <Route
+          path="/recruiter/dashboard"
+          element={<RecruiterDashboard />}
+        />
+
+        <Route
+          path="/recruiter/create-job"
+          element={<CreateJob />}
+        />
+
+        <Route
+          path="/recruiter/manage-jobs"
+          element={<ManageJobs />}
+        />
+
+        <Route
+          path="/recruiter/applicants"
+          element={<Applicants />}
+        />
+
+        <Route
+          path="/recruiter/schedule-interview"
+          element={<ScheduleInterview />}
+        />
+
+        <Route
+          path="/recruiter/profile"
+          element={<RecruiterProfile />}
+        />
+
+        <Route
+          path="/recruiter/edit-job/:id"
+          element={<EditJob />}
+        />
 
       </Routes>
-    </BrowserRouter>
-  );
-}
+            </BrowserRouter>
+          );
+        }
+
+
+
+
 
 export default AppRoutes;

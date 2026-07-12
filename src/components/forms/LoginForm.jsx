@@ -1,73 +1,152 @@
-import { useForm } from "react-hook-form";
+import { useState } from "react";
+import { Link } from "react-router-dom";
+
+import Card from "../ui/Card";
+import Button from "../ui/Button";
+import Input from "../ui/Input";
 
 function LoginForm() {
 
-    const {
-        register,
-        handleSubmit,
-        formState:{errors}
-    } = useForm();
+    const [email,setEmail]=useState("");
+    const [password,setPassword]=useState("");
+    const [showPassword,setShowPassword]=useState(false);
+    const [remember,setRemember]=useState(false);
 
-    const onSubmit=(data)=>{
-        console.log(data);
+    const handleSubmit=(e)=>{
+
+        e.preventDefault();
+
+        console.log({
+            email,
+            password,
+            remember
+        });
+
     }
 
     return(
 
-<form onSubmit={handleSubmit(onSubmit)}>
+<Card>
 
-<div className="mb-3">
+<h2 className="text-center mb-2">
 
-<label>Email</label>
+Welcome Back!
 
-<input
-className="form-control"
+</h2>
+
+<p className="text-center text-muted mb-4">
+
+Login to your SmartHire account
+
+</p>
+
+<form onSubmit={handleSubmit}>
+
+<Input
+
+label="Email"
+
 type="email"
-placeholder="Enter Email"
 
-{...register("email",{
-required:"Email is required"
-})}
+placeholder="Enter email"
+
+value={email}
+
+onChange={(e)=>setEmail(e.target.value)}
+
 />
 
-<p className="text-danger">
+<Input
 
-{errors.email?.message}
+label="Password"
 
-</p>
+type={showPassword ? "text":"password"}
 
-</div>
+placeholder="Enter password"
 
-<div className="mb-3">
+value={password}
 
-<label>Password</label>
+onChange={(e)=>setPassword(e.target.value)}
+
+/>
+
+<div className="d-flex justify-content-between align-items-center mb-3">
+
+<div>
 
 <input
-className="form-control"
-type="password"
-placeholder="Enter Password"
 
-{...register("password",{
-required:"Password is required"
-})}
+type="checkbox"
+
+checked={remember}
+
+onChange={(e)=>setRemember(e.target.checked)}
+
 />
 
-<p className="text-danger">
+<span className="ms-2">
 
-{errors.password?.message}
+Remember Me
 
-</p>
+</span>
 
 </div>
 
 <button
-className="btn btn-primary w-100">
 
-Login
+type="button"
+
+className="btn btn-link p-0"
+
+onClick={()=>setShowPassword(!showPassword)}
+
+>
+
+{showPassword ? "Hide Password":"Show Password"}
 
 </button>
 
+</div>
+
+<div className="text-end mb-3">
+
+<Link to="/forgot-password">
+
+Forgot Password?
+
+</Link>
+
+</div>
+
+<Button
+
+type="submit"
+
+variant="primary"
+
+className="w-100"
+
+>
+
+Login
+
+</Button>
+
+<div className="text-center mt-3">
+
+Don't have an account?
+
+<Link to="/register">
+
+{" "}Register
+
+</Link>
+
+</div>
+
 </form>
+
+</Card>
 
     );
 
