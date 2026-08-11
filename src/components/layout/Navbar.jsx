@@ -1,76 +1,138 @@
 import { Link } from "react-router-dom";
 
+import {
+  FaBars,
+  FaBell,
+  FaMoon,
+  FaSun,
+  FaUserCircle,
+  FaSearch,
+} from "react-icons/fa";
+
+import { useSidebar } from "../../context/SidebarContext";
+import { useTheme } from "../../context/ThemeContext";
+
 function Navbar() {
+  const { toggleSidebar } = useSidebar();
+  const { theme, toggleTheme } = useTheme();
+
   return (
-    <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
+    <nav className="navbar navbar-expand-lg navbar-dark bg-dark shadow">
+      <div className="container-fluid">
 
-      <div className="container">
+        {/* Sidebar Toggle */}
+        <button
+          type="button"
+          className="btn btn-outline-light me-3"
+          onClick={toggleSidebar}
+          aria-label="Toggle Sidebar"
+        >
+          <FaBars />
+        </button>
 
-        <Link className="navbar-brand fw-bold" to="/">
+        {/* Logo */}
+        <Link
+          className="navbar-brand fw-bold fs-3"
+          to="/"
+        >
           SmartHire
         </Link>
 
-        <button
-          className="navbar-toggler"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#navbar"
+        {/* Search Bar */}
+        <form
+          className="d-flex mx-auto"
+          style={{ width: "40%" }}
         >
-          <span className="navbar-toggler-icon"></span>
-        </button>
+          <div className="input-group">
+            <span className="input-group-text">
+              <FaSearch />
+            </span>
 
-        <div className="collapse navbar-collapse" id="navbar">
+            <input
+              type="search"
+              className="form-control"
+              placeholder="Search Jobs..."
+            />
+          </div>
+        </form>
 
-          <ul className="navbar-nav ms-auto">
+        {/* Right Side */}
+        <div className="d-flex align-items-center gap-4">
 
-            <li className="nav-item">
-              <Link className="nav-link" to="/">
-                Home
-              </Link>
-            </li>
+          {/* Notification */}
+          <div
+            className="position-relative"
+            style={{ cursor: "pointer" }}
+          >
+            <FaBell size={22} />
 
-            <li className="nav-item">
-              <Link className="nav-link" to="/jobs">
-                Jobs
-              </Link>
-            </li>
-
-            <li className="nav-item">
-              <Link className="nav-link" to="/about">
-                About
-              </Link>
-            </li>
-
-            <li className="nav-item">
-              <Link className="nav-link" to="/contact">
-                Contact
-              </Link>
-            </li>
-
-          </ul>
-
-          <div className="ms-3">
-
-            <Link
-              className="btn btn-outline-light me-2"
-              to="/login"
+            <span
+              className="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
             >
-              Login
-            </Link>
+              3
+            </span>
+          </div>
 
-            <Link
-              className="btn btn-primary"
-              to="/register"
+          {/* Theme Toggle */}
+          <button
+            type="button"
+            className="theme-toggle"
+            onClick={toggleTheme}
+            aria-label="Toggle Theme"
+            title={
+              theme === "light"
+                ? "Switch to Dark Mode"
+                : "Switch to Light Mode"
+            }
+          >
+            {theme === "light"
+              ? <FaMoon size={22} />
+              : <FaSun size={22} />
+            }
+          </button>
+
+          {/* Profile Dropdown */}
+          <div className="dropdown">
+
+            <button
+              type="button"
+              className="btn btn-dark dropdown-toggle"
+              data-bs-toggle="dropdown"
             >
-              Register
-            </Link>
+              <FaUserCircle size={25} />
+
+              <span className="ms-2">
+                Ajeer Ahmad
+              </span>
+            </button>
+
+            <ul className="dropdown-menu dropdown-menu-end">
+
+              <li>
+                <Link
+                  className="dropdown-item"
+                  to="/candidate/profile"
+                >
+                  Profile
+                </Link>
+              </li>
+
+              <li>
+                <Link
+                  className="dropdown-item"
+                  to="/login"
+                >
+                  Logout
+                </Link>
+              </li>
+
+            </ul>
 
           </div>
 
         </div>
 
       </div>
-
     </nav>
   );
 }
