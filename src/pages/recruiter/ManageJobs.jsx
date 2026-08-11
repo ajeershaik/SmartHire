@@ -6,13 +6,22 @@ import recruiterMenu from "../../constants/recruiterMenu";
 function ManageJobs() {
   return (
     <DashboardLayout menuItems={recruiterMenu}>
+
       <h2 className="mb-4">Manage Jobs</h2>
 
       <div className="row">
+
         {recruiterJobs.map((job) => (
-          <div key={job.id} className="col-md-6 mb-4">
+
+          <div
+            key={job.id}
+            className="col-md-6 mb-4"
+          >
+
             <div className="card shadow-sm border-0">
+
               <div className="card-body">
+
                 <h5>{job.title}</h5>
 
                 <p>📍 {job.location}</p>
@@ -30,23 +39,30 @@ function ManageJobs() {
                 </span>
 
                 <div className="mt-3 d-flex gap-2">
+
                   <Link
                     to={`/recruiter/edit-job/${job.id}`}
                     className="btn btn-warning"
-                    >
+                  >
                     Edit
-                    </Link>
+                  </Link>
 
                   <button className="btn btn-danger">
                     Delete
                   </button>
+
                 </div>
 
               </div>
+
             </div>
+
           </div>
+
         ))}
+
       </div>
+
     </DashboardLayout>
   );
 }
