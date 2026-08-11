@@ -32,6 +32,16 @@ import RecruiterProfile from "../pages/recruiter/RecruiterProfile";
 
 import EditJob from "../pages/recruiter/EditJob";
 
+import AdminDashboard from "../pages/admin/AdminDashboard";
+
+import ManageUsers from "../pages/admin/ManageUsers";
+
+import ApproveRecruiters from "../pages/admin/ApproveRecruiters";
+
+import Reports from "../pages/admin/Reports";
+
+import Settings from "../pages/admin/Settings";
+
 function AppRoutes() {
   return (
     <BrowserRouter>
@@ -106,6 +116,31 @@ function AppRoutes() {
           path="/recruiter/edit-job/:id"
           element={<EditJob />}
         />
+
+        <Route
+          path="/admin/dashboard"
+          element={<AdminDashboard />}
+        />
+
+      <Route
+        path="/admin/users"
+        element={<ManageUsers />}
+      />
+
+      <Route
+        path="/admin/recruiters"
+        element={<ApproveRecruiters />}
+      />
+
+      <Route
+        path="/admin/reports"
+        element={<Reports />}
+      />
+
+      <Route
+        path="/admin/settings"
+        element={<Settings />}
+      />
 
       </Routes>
             </BrowserRouter>
