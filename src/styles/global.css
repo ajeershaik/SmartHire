@@ -16,3 +16,110 @@ a{
 ul{
     list-style:none;
 }
+
+body{
+
+    background:#eef2f7;
+
+}
+
+.navbar{
+
+    height:75px;
+
+}
+
+.navbar-brand{
+
+    letter-spacing:1px;
+
+}
+
+.dropdown-menu{
+
+    border-radius:12px;
+
+}
+
+.input-group{
+
+    box-shadow:0 2px 8px rgba(0,0,0,.1);
+
+}
+
+.badge{
+
+    font-size:10px;
+
+}
+
+/* ---------- Light Theme ---------- */
+
+body.light{
+    background:#eef2f7;
+    color:#212529;
+    transition:0.3s;
+}
+
+/* ---------- Dark Theme ---------- */
+
+body.dark{
+    background:#121212;
+    color:white;
+    transition:0.3s;
+}
+
+body.dark .card{
+    background:#1f1f1f;
+    color:white;
+}
+
+body.dark .table{
+    color:white;
+}
+
+body.dark .table-dark{
+    background:#000;
+}
+
+body.dark .navbar{
+    background:#000 !important;
+}
+
+body.dark .sidebar{
+    background:#111;
+}
+
+body.dark .form-control{
+    background:#2d2d2d;
+    color:white;
+    border-color:#555;
+}
+
+body.dark .form-control::placeholder{
+    color:#ccc;
+}
+
+body.dark .input-group-text{
+    background:#2d2d2d;
+    color:white;
+    border-color:#555;
+}
+.theme-toggle{
+    background: transparent;
+    border: none;
+    color: white;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.theme-toggle:hover{
+    opacity: 0.8;
+}
+
+.theme-toggle:focus{
+    outline: none;
+}

@@ -1,12 +1,34 @@
-function StatCard({ title, value }) {
-    return (
-        <div className="card shadow-sm border-0 h-100">
-            <div className="card-body text-center">
-                <h6 className="text-muted">{title}</h6>
-                <h2 className="fw-bold">{value}</h2>
-            </div>
-        </div>
-    );
+import "./StatCard.css";
+
+function StatCard({
+  title,
+  value,
+  icon,
+  color = "#0d6efd",
+}) {
+  return (
+    <div className="stat-card">
+
+      <div className="stat-card-icon"
+        style={{ background: color }}
+      >
+        {icon}
+      </div>
+
+      <div className="stat-card-content">
+
+        <h6>{title}</h6>
+
+        <h2>{value}</h2>
+
+        <small className="text-success">
+          ▲ 12% this month
+        </small>
+
+      </div>
+
+    </div>
+  );
 }
 
 export default StatCard;
