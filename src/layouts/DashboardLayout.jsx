@@ -7,7 +7,6 @@ function DashboardLayout({ children, menuItems }) {
       <Navbar />
 
       <div className="d-flex">
-
         <Sidebar menuItems={menuItems} />
 
         <main
@@ -16,7 +15,6 @@ function DashboardLayout({ children, menuItems }) {
         >
           {children}
         </main>
-
       </div>
     </>
   );
