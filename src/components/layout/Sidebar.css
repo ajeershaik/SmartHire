@@ -1,0 +1,99 @@
+.sidebar{
+
+    width:260px;
+
+    min-height:100vh;
+
+    background:#1d3557;
+
+    color:white;
+
+    padding:25px 15px;
+
+    transition:.3s;
+
+}
+
+.sidebar-logo{
+
+    text-align:center;
+
+    margin-bottom:35px;
+
+    font-weight:bold;
+
+}
+
+.sidebar-link{
+
+    display:flex;
+
+    align-items:center;
+
+    padding:14px;
+
+    margin-bottom:8px;
+
+    color:white;
+
+    border-radius:12px;
+
+    text-decoration:none;
+
+    transition:.3s;
+
+}
+
+.sidebar-link:hover{
+
+    background:#457b9d;
+
+    color:white;
+
+    transform:translateX(6px);
+
+}
+
+.active-link{
+
+    background:#0d6efd;
+
+    color:white;
+
+}
+
+.collapsed{
+
+    width:80px;
+
+}
+
+.collapsed .sidebar-logo{
+
+    display:none;
+
+}
+
+.collapsed .sidebar-link{
+
+    justify-content:center;
+
+}
+
+.collapsed .sidebar-link span{
+
+    margin-right:0;
+
+}
+
+.collapsed .sidebar-link{
+
+    font-size:0;
+
+}
+
+.collapsed .sidebar-link svg{
+
+    font-size:20px;
+
+}
